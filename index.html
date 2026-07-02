@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>កម្មវិធីបង់លុយចាប់រង្វាន់</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active">
+        <div class="glass-card login-card">
+            <div class="logo-container">
+                <div class="glow"></div>
+                <h2>ចូលគណនី</h2>
+                <p>កម្មវិធីបង់លុយចាប់រង្វាន់</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="password">ពាក្យសម្ងាត់ (Password)</label>
+                    <input type="password" id="password" placeholder="បញ្ចូលពាក្យសម្ងាត់..." required>
+                </div>
+                <button type="submit" class="btn primary-btn">ចូល</button>
+            </form>
+            <p id="login-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard-screen" class="screen">
+        <nav class="navbar glass-nav">
+            <div class="nav-brand">🏆 ចាប់រង្វាន់</div>
+            <div class="nav-actions">
+                <span id="user-role-badge" class="badge"></span>
+                <button id="logout-btn" class="btn outline-btn">ចាកចេញ</button>
+            </div>
+        </nav>
+
+        <main class="dashboard-content">
+            <!-- Admin Section -->
+            <section id="admin-section" class="glass-card section-hidden">
+                <div class="section-header">
+                    <h3>⚙️ ផ្នែកអ្នកគ្រប់គ្រង (Admin)</h3>
+                    <p>កំណត់រង្វាន់ដែលត្រូវចេញសម្រាប់ការចាប់រង្វាន់បន្ទាប់</p>
+                </div>
+                <div class="admin-controls">
+                    <div class="input-group">
+                        <label for="prize-input">ឈ្មោះរង្វាន់</label>
+                        <input type="text" id="prize-input" placeholder="ឧទាហរណ៍: iPhone 15 Pro Max">
+                    </div>
+                    <button id="set-prize-btn" class="btn secondary-btn">កំណត់រង្វាន់</button>
+                    <p id="admin-msg" class="success-msg"></p>
+                </div>
+                <div class="current-prize-display">
+                    រង្វាន់បច្ចុប្បន្នដែលបានកំណត់: <strong id="current-set-prize">មិនទាន់មាន</strong>
+                </div>
+            </section>
+
+            <!-- User Section -->
+            <section id="user-section" class="glass-card section-hidden">
+                <div class="section-header">
+                    <h3>🎉 ចូលរួមចាប់រង្វាន់</h3>
+                    <p>សូមធ្វើការបង់ប្រាក់ដើម្បីមានឱកាសចាប់រង្វាន់</p>
+                </div>
+                
+                <div class="game-container">
+                    <div id="payment-status" class="status-badge unpaid">មិនទាន់បង់ប្រាក់</div>
+                    
+                    <button id="pay-btn" class="btn primary-btn pulse-anim">បង់លុយចូលរួម ($1)</button>
+                    
+                    <div id="draw-container" class="hidden">
+                        <div class="wheel-box">
+                            <div class="mystery-box">🎁</div>
+                        </div>
+                        <button id="draw-btn" class="btn magic-btn">ចាប់រង្វាន់ឥឡូវនេះ!</button>
+                    </div>
+
+                    <div id="result-container" class="hidden">
+                        <h4>សូមអបអរសាទរ! អ្នកទទួលបាន:</h4>
+                        <div id="prize-result" class="prize-text"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
